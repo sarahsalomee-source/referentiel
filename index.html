@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Référentiel Amoureux Inconscient — Sarah Salomée</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8973A; --gold-pale: #D4B96A; --cream: #FAF7F2;
+    --cream-dark: #F0EAE0; --cognac: #A86B45; --text: #2C2518;
+    --text-mid: #6B5E45; --text-light: #9A8C74; --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+  .site-header { background: var(--white); border-bottom: 1px solid rgba(184,151,58,0.2); padding: 1.2rem 2rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .progress-wrap { flex: 1; max-width: 260px; margin: 0 2rem; }
+  .progress-bg { background: var(--cream-dark); border-radius: 4px; height: 4px; }
+  .progress-fill { background: linear-gradient(90deg, var(--gold), var(--gold-pale)); border-radius: 4px; height: 4px; width: 0%; transition: width 0.4s ease; }
+  .progress-lbl { font-size: 0.7rem; color: var(--text-light); margin-top: 4px; text-align: right; letter-spacing: 0.06em; }
+
+  /* HERO */
+  .hero { text-align: center; padding: 5rem 2rem 2rem; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; color: var(--text); line-height: 1.2; margin-bottom: 0.5rem; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .divider { display: flex; align-items: center; gap: 1rem; margin: 2rem 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 0.5px; background: linear-gradient(90deg, transparent, rgba(184,151,58,0.35), transparent); }
+  .divider span { color: var(--gold-pale); font-size: 0.7rem; letter-spacing: 0.2em; }
+
+  /* INTRO BLOCK */
+  .intro-wrap { max-width: 700px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+  .intro-para { font-size: 0.92rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 1rem; text-align: justify; }
+  .intro-para strong { color: var(--text); font-weight: 500; }
+
+  .exemple-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+  @media(max-width:560px) { .exemple-cols { grid-template-columns: 1fr; } }
+  .exemple-col { background: var(--white); border: 0.5px solid rgba(184,151,58,0.2); border-radius: 12px; padding: 1.2rem 1.4rem; }
+  .exemple-col h4 { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 0.5px solid rgba(184,151,58,0.2); }
+  .exemple-col ul { list-style: none; }
+  .exemple-col li { font-size: 0.84rem; color: var(--text-mid); line-height: 1.7; padding-left: 1.1rem; position: relative; margin-bottom: 2px; }
+  .exemple-col li::before { content: '✦'; position: absolute; left: 0; color: var(--gold-pale); font-size: 0.6rem; top: 5px; }
+
+  .important-box { background: var(--white); border: 0.5px solid rgba(184,151,58,0.2); border-left: 3px solid var(--gold); border-radius: 12px; padding: 1.2rem 1.5rem; margin: 1.5rem 0; }
+  .important-box ul { list-style: none; margin-top: 0.5rem; }
+  .important-box li { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; padding-left: 1.2rem; position: relative; }
+  .important-box li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.6rem; top: 5px; }
+
+  /* FORM */
+  .form-wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+  .identity-block { background: var(--white); border: 0.5px solid rgba(184,151,58,0.2); border-radius: 16px; padding: 2rem; margin-bottom: 2.5rem; }
+  .identity-block h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--gold); margin-bottom: 1.2rem; }
+  .identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:520px) { .identity-grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 6px; }
+  input[type="text"], input[type="email"] { width: 100%; border: 0.5px solid rgba(184,151,58,0.25); border-radius: 8px; padding: 0.75rem 1rem; font-family: 'Jost', sans-serif; font-size: 0.88rem; color: var(--text); background: var(--cream); outline: none; transition: border-color 0.2s, background 0.2s; }
+  input:focus { border-color: var(--gold); background: var(--white); }
+
+  .partie-block { margin-bottom: 3rem; }
+  .partie-banner { background: var(--gold); border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.2rem; }
+  .partie-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--white); }
+  .partie-desc { font-size: 0.88rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1.5rem; padding: 1rem 1.2rem; background: var(--cream-dark); border-radius: 10px; }
+  .partie-desc strong { color: var(--text); }
+
+  .mot-card { background: var(--white); border: 0.5px solid rgba(184,151,58,0.18); border-left: 3px solid var(--gold-pale); border-radius: 12px; padding: 1.4rem 1.5rem; margin-bottom: 1rem; transition: border-left-color 0.2s; }
+  .mot-card:focus-within { border-left-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,151,58,0.07); }
+  .mot-label { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--gold); margin-bottom: 0.4rem; }
+  .mot-hint { font-size: 0.78rem; color: var(--text-light); font-style: italic; margin-bottom: 0.9rem; line-height: 1.6; }
+  textarea { width: 100%; min-height: 110px; border: 0.5px solid rgba(184,151,58,0.25); border-radius: 8px; padding: 0.85rem 1rem; font-family: 'Jost', sans-serif; font-size: 0.88rem; color: var(--text); background: var(--cream); resize: vertical; line-height: 1.7; transition: border-color 0.2s, background 0.2s; outline: none; }
+  textarea:focus { border-color: var(--gold); background: var(--white); }
+  textarea::placeholder { color: var(--text-light); font-style: italic; }
+
+  .fine-line { height: 0.5px; background: linear-gradient(to right, transparent, rgba(184,151,58,0.3), transparent); margin: 2.5rem 0; }
+
+  .submit-section { text-align: center; padding: 2rem 0 1rem; }
+  .submit-note { font-size: 0.82rem; color: var(--text-light); font-style: italic; margin-bottom: 1.5rem; line-height: 1.6; }
+  .btn-generate { background: var(--gold); color: var(--white); border: none; border-radius: 50px; padding: 1rem 2.5rem; font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+  .btn-generate:hover { background: var(--cognac); transform: translateY(-1px); }
+
+  .synthesis-text p { font-size: 0.9rem; line-height: 1.9; color: var(--text); margin-bottom: 1rem; }
+  #result-panel { display: none; max-width: 720px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+  .result-card { background: var(--white); border: 0.5px solid rgba(184,151,58,0.2); border-radius: 16px; padding: 2.5rem; margin-bottom: 1.5rem; }
+  .result-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--gold); margin-bottom: 0.5rem; }
+  .result-sub { font-size: 0.8rem; color: var(--text-light); margin-bottom: 1.5rem; font-style: italic; }
+  #result-text { background: var(--cream); border: 0.5px solid rgba(184,151,58,0.2); border-radius: 10px; padding: 1.5rem; font-size: 0.82rem; line-height: 1.9; color: var(--text); white-space: pre-wrap; max-height: 400px; overflow-y: auto; margin-bottom: 1.5rem; }
+  .result-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-copy, .btn-email, .btn-restart { flex: 1; min-width: 130px; border-radius: 50px; padding: 0.8rem 1.2rem; font-family: 'Jost', sans-serif; font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; border: none; }
+  .btn-copy { background: var(--gold); color: var(--white); }
+  .btn-copy:hover { background: var(--cognac); }
+  .btn-email { background: var(--cream-dark); color: var(--text); border: 0.5px solid rgba(184,151,58,0.3); }
+  .btn-email:hover { border-color: var(--gold); }
+  .btn-restart { background: transparent; color: var(--text-light); border: 0.5px solid rgba(184,151,58,0.2); }
+  .btn-restart:hover { color: var(--text); border-color: var(--gold-pale); }
+  .copy-confirm { display: none; font-size: 0.78rem; color: var(--gold); text-align: center; margin-top: 0.5rem; font-style: italic; }
+
+  footer { text-align: center; padding: 2rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.82rem; color: var(--text-light); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">Sarah Salomée</div>
+  <div class="progress-wrap">
+    <div class="progress-bg"><div class="progress-fill" id="progressBar"></div></div>
+    <div class="progress-lbl" id="progressLbl">0 / 14 questions</div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Exploration intérieure</div>
+    <h1>Référentiel <em>amoureux</em><br>inconscient</h1>
+    <div class="divider"><span>✦ ✦ ✦</span></div>
+  </div>
+
+  <!-- INTRO COMPLÈTE -->
+  <div class="intro-wrap">
+    <p class="intro-para">Il y a une définition consciente que tu donnes à la relation amoureuse.</p>
+    <p class="intro-para">Et une définition inconsciente intériorisée depuis ta plus tendre enfance via les premiers liens d'attachement que tu as connus.</p>
+    <p class="intro-para">Un enfant ne pouvant remettre en question l'amour et l'autorité de ses parents (ou figures d'autorité s'occupant de lui), il va associer les comportements de ses parents à l'amour. Même si leurs comportements sont violents, maltraitants etc. Un enfant va déduire que ces comportements-là sont de l'amour. Que l'attachement est ainsi.</p>
+    <p class="intro-para">Ton référentiel amoureux, c'est ce que tu appelles aujourd'hui <strong>« être amoureux.se »</strong>. Et pour la plupart d'entre nous, ce référentiel est plus ou moins traumatique, car nos premiers traumas se sont éveillés dans nos relations premières et primordiales.</p>
+    <p class="intro-para">Selon notre référentiel, nous pouvons être amenés à vivre des réalités complètement différentes.</p>
+    <p class="intro-para">Selon la définition que nous donnons inconsciemment au couple, à l'amour, à la relation amoureuse, à ce qu'est un.e partenaire, cela va induire des réalités complètement différentes.</p>
+    <p class="intro-para">Je donne souvent à mes clients mon propre exemple qui est assez parlant : pendant longtemps, pour moi, être amoureuse était associé à :</p>
+
+    <div class="exemple-cols">
+      <div class="exemple-col">
+        <h4>Mon référentiel d'avant</h4>
+        <ul>
+          <li>Avoir du mal à dormir</li>
+          <li>Avoir du mal à manger (nœuds au ventre, papillons etc)</li>
+          <li>Être euphorique et angoissée à l'extrême</li>
+          <li>Me sentir « sur un nuage », déconnectée de moi-même</li>
+          <li>Être obsédée par l'autre du soir au matin</li>
+          <li>Ne plus pouvoir mettre mon focus ailleurs que sur la relation</li>
+          <li>Avoir des pulsions très fortes</li>
+          <li>Ressentir un côté urgent et irrésistible…</li>
+        </ul>
+      </div>
+      <div class="exemple-col">
+        <h4>Un référentiel sécure</h4>
+        <ul>
+          <li>Se sentir détendu et en sécurité</li>
+          <li>Avoir plus d'énergie pour tous ses projets et se sentir porté.e</li>
+          <li>Être encore plus connecté.e à son corps, plus incarné.e</li>
+          <li>Sentir un désir profond mais doux</li>
+          <li>Mieux dormir…</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="intro-para">Deux personnes ayant ces deux référentiels différents vont avoir une vie amoureuse fondamentalement différente.</p>
+    <p class="intro-para">Et il s'agit en réalité d'une différence de fondation identitaire. <strong>Un changement de paradigme amoureux ne peut avoir lieu qu'avec une transition identitaire.</strong></p>
+    <p class="intro-para">Ce sont ces définitions inconscientes qui priment dans tes relations amoureuses, même si aujourd'hui tu crois consciemment qu'autre chose est possible.</p>
+    <p class="intro-para">C'est pourquoi il est important :</p>
+    <div class="important-box">
+      <ul>
+        <li>D'identifier ce référentiel inconscient</li>
+        <li>D'en choisir un nouveau et de le renforcer via un environnement et des actes concrets</li>
+      </ul>
+    </div>
+    <div class="divider"><span>✦ ✦ ✦</span></div>
+  </div>
+
+  <!-- FORM -->
+  <form class="form-wrap" id="mainForm">
+
+    <div class="identity-block">
+      <h2>Avant de commencer</h2>
+      <div class="identity-grid">
+        <div><label for="prenom">Ton prénom</label><input type="text" id="prenom" placeholder="Prénom" /></div>
+        <div><label for="email">Ton email</label><input type="email" id="email" placeholder="ton@email.com" /></div>
+      </div>
+    </div>
+
+    <!-- PARTIE 1 -->
+    <div class="partie-block">
+      <div class="partie-banner"><h2>Partie 1</h2></div>
+      <p class="partie-desc">Pour cette première partie, il te suffit de noter <strong>sans réfléchir</strong> toutes les sensations, pensées et émotions qui te viennent le plus instantanément possible, à la lecture des mots suivants, même si cela semble n'avoir aucun rapport avec les mots concernés.</p>
+
+      <div class="mot-card">
+        <div class="mot-label">Couple</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_couple" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Amour</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_amour" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Amoureux.se</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément. Et plus précisément : comment tu fais pour identifier que tu es amoureux.se ? Quels « symptômes » — physiques, émotionnels, mentaux ?</div>
+        <textarea name="p1_amoureux" placeholder="Écris librement, sans censure..." oninput="updateProgress()" style="min-height:130px"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Sexualité</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_sexualite" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Partenaire</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_partenaire" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Homme</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_homme" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Femme</div>
+        <div class="mot-hint">Note sans réfléchir ce qui vient spontanément — sensations, images, émotions, pensées.</div>
+        <textarea name="p1_femme" placeholder="Écris librement, sans censure..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+
+    <div class="fine-line"></div>
+
+    <!-- PARTIE 2 -->
+    <div class="partie-block">
+      <div class="partie-banner"><h2>Partie 2</h2></div>
+      <p class="partie-desc">Dans cette 2ème partie, tu vas maintenant noter les définitions actuelles que tu <strong>souhaites</strong> donner à ces termes, en partant de ce que tu pressens possible, ce qui t'anime et fait sens.<br><br>Si <strong>TU PEUX DÉCIDER</strong> ce qu'est l'amour et une relation amoureuse, je t'invite à répondre ce qui vibre vraiment pour toi, même si cela te semble impossible, inaccessible, ou que tu t'en sens indigne voire incapable.<br><br><strong>Sois précis.e</strong> : plus tu vas mentionner ce que cela implique concrètement, mieux c'est.</p>
+
+      <div class="mot-card">
+        <div class="mot-label">Couple</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_couple" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Amour</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_amour" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Amoureux.se</div>
+        <div class="mot-hint">À quoi ressembleraient tes "symptômes" dans un référentiel choisi et sécure ?</div>
+        <textarea name="p2_amoureux" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()" style="min-height:130px"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Sexualité</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_sexualite" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Partenaire</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_partenaire" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Homme</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_homme" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+
+      <div class="mot-card">
+        <div class="mot-label">Femme</div>
+        <div class="mot-hint">La définition que tu veux donner à ce mot — concrète et incarnée.</div>
+        <textarea name="p2_femme" placeholder="Ce qui vibre vraiment pour toi..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <p class="submit-note">Une fois tes réponses complètes, clique ci-dessous.<br>Tes réponses seront compilées dans un document et envoyées directement à Sarah.</p>
+      <button type="button" class="btn-generate" onclick="sendResults()">Envoyer mes réponses à Sarah ✦</button>
+    </div>
+
+  </form>
+
+  <div id="result-panel">
+    <div class="result-card">
+      <h2>Tes réponses ont été envoyées ✦</h2>
+      <p class="result-sub">Merci — Sarah recevra tes réponses et te fera parvenir son analyse personnalisée.</p>
+      <div id="result-text"></div>
+      <div class="result-actions">
+        <button class="btn-copy" onclick="copyText()">Copier le texte</button>
+        <button class="btn-email" onclick="sendByEmail()">Renvoyer à Sarah</button>
+        <button class="btn-restart" onclick="restart()">Recommencer</button>
+      </div>
+      <div class="copy-confirm" id="copyConfirm">✦ Texte copié dans le presse-papier</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Sarah Salomée · Coaching relationnel · © 2026</footer>
+
+<script>
+const SARAH_EMAIL = 'sarahvasseurcoach@outlook.fr';
+const mots = ['couple','amour','amoureux','sexualite','partenaire','homme','femme'];
+const motLabels = {couple:'Couple',amour:'Amour',amoureux:'Amoureux.se',sexualite:'Sexualité',partenaire:'Partenaire',homme:'Homme',femme:'Femme'};
+
+function updateProgress() {
+  const tas = document.querySelectorAll('textarea');
+  let filled = 0;
+  tas.forEach(t => { if (t.value.trim()) filled++; });
+  const pct = Math.round((filled / 14) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLbl').textContent = filled + ' / 14 questions';
+}
+
+function getAnswers() {
+  const a = {};
+  mots.forEach(m => {
+    a['p1_'+m] = document.querySelector('[name="p1_'+m+'"]').value.trim();
+    a['p2_'+m] = document.querySelector('[name="p2_'+m+'"]').value.trim();
+  });
+  return a;
+}
+
+function sendResults() {
+  const prenom = document.getElementById('prenom').value.trim() || 'Non renseigné';
+  const answers = getAnswers();
+  const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  let doc = '═══════════════════════════════════════════════════\n';
+  doc += 'RÉFÉRENTIEL AMOUREUX INCONSCIENT — Sarah Salomée\n';
+  doc += '═══════════════════════════════════════════════════\n\n';
+  doc += 'Prénom : ' + prenom + '\n';
+  doc += 'Email : ' + (document.getElementById('email').value.trim() || 'Non renseigné') + '\n';
+  doc += 'Date : ' + date + '\n\n';
+  doc += '───────────────────────────────────────────────────\n';
+  doc += 'PARTIE 1 — Référentiel inconscient\n';
+  doc += '───────────────────────────────────────────────────\n\n';
+  mots.forEach(m => { doc += motLabels[m] + ' :\n' + (answers['p1_'+m] || '(pas de réponse)') + '\n\n'; });
+  doc += '───────────────────────────────────────────────────\n';
+  doc += 'PARTIE 2 — Référentiel choisi\n';
+  doc += '───────────────────────────────────────────────────\n\n';
+  mots.forEach(m => { doc += motLabels[m] + ' :\n' + (answers['p2_'+m] || '(pas de réponse)') + '\n\n'; });
+  doc += '═══════════════════════════════════════════════════\n';
+  doc += '© Sarah Salomée · sarahvasseurcoach@outlook.fr\n';
+
+  window._fullDoc = doc;
+  window._prenom = prenom;
+
+  document.getElementById('result-text').textContent = doc;
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('result-panel').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Envoi automatique à Sarah
+  const subject = encodeURIComponent('Référentiel amoureux — ' + prenom);
+  const body = encodeURIComponent(doc);
+  window.open('mailto:' + SARAH_EMAIL + '?subject=' + subject + '&body=' + body, '_blank');
+}
+
+function copyText() {
+  navigator.clipboard.writeText(window._fullDoc || '').then(() => {
+    const c = document.getElementById('copyConfirm');
+    c.style.display = 'block';
+    setTimeout(() => { c.style.display = 'none'; }, 3000);
+  });
+}
+
+function sendByEmail() {
+  const subject = encodeURIComponent('Référentiel amoureux — ' + (window._prenom || ''));
+  const body = encodeURIComponent(window._fullDoc || '');
+  window.location.href = 'mailto:' + SARAH_EMAIL + '?subject=' + subject + '&body=' + body;
+}
+
+function restart() {
+  document.getElementById('result-panel').style.display = 'none';
+  document.getElementById('mainForm').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+updateProgress();
+</script>
+</body>
+</html>
+
+  const prenom = document.getElementById('prenom').value.trim() || 'la personne';
+  const answers = getAnswers();
+
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('loading-panel').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  let prompt = `Tu es Sarah Salomée, coach relationnelle spécialisée dans les dynamiques d'attachement et le référentiel amoureux inconscient. Tu vas traiter les réponses de ${prenom} en deux sections distinctes — une synthèse puis une analyse — dans ta voix caractéristique : tendre et radicale, incarnée et directe, jamais performative.\n\nVoici les réponses de ${prenom} :\n\nPARTIE 1 — Référentiel inconscient (associations spontanées) :\n` +
+    mots.map(m => `\n${motLabels[m]} : ${answers['p1_'+m] || '(pas de réponse)'}`).join('') +
+    `\n\nPARTIE 2 — Référentiel choisi (définitions souhaitées) :\n` +
+    mots.map(m => `\n${motLabels[m]} : ${answers['p2_'+m] || '(pas de réponse)'}`).join('') +
+    `\n\nProduis deux sections clairement séparées par le marqueur ---SÉPARATION--- :\n\nPremière section : une SYNTHÈSE — résumé fidèle et incarné de ce que ${prenom} a exprimé dans ses deux parties. Reste proche de ce qui a été dit, sans interprétation encore. 2-3 paragraphes.\n\n---SÉPARATION---\n\nDeuxième section : une ANALYSE — interprétation profonde de ces réponses : ce qu'elles révèlent sur l'histoire émotionnelle et relationnelle, les blessures sous-jacentes, les schémas d'attachement visibles, les écarts les plus significatifs entre les deux référentiels. Identifie aussi les ressources présentes. Termine par une invitation concrète — une piste de travail ou une question intérieure à porter. 3-4 paragraphes.\n\nÉcris en français, à la deuxième personne (tu), en paragraphes narratifs fluides. Pas de listes à puces.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: 1000, messages: [{ role: "user", content: prompt }] })
+    });
+    const data = await response.json();
+    const synthesis = data.content?.[0]?.text || "Une erreur s'est produite. Merci d'envoyer tes réponses directement à Sarah.";
+    showResult(synthesis, answers, prenom);
+  } catch(err) {
+    showResult("Une erreur s'est produite lors de la génération. Tes réponses sont bien enregistrées ci-dessous.", answers, prenom);
+  }
+}
+
+function showResult(synthesis, answers, prenom) {
+  document.getElementById('loading-panel').style.display = 'none';
+  document.getElementById('result-panel').style.display = 'block';
+
+  const synthEl = document.getElementById('synthesis-content');
+  synthEl.innerHTML = '';
+
+  const parts = synthesis.split('---SÉPARATION---');
+  const synthText = parts[0] ? parts[0].trim() : synthesis;
+  const analyseText = parts[1] ? parts[1].trim() : '';
+
+  // Titre synthèse
+  const t1 = document.createElement('h3');
+  t1.textContent = 'Synthèse';
+  t1.style.cssText = 'font-family:Cormorant Garamond,serif;font-size:1.25rem;font-weight:400;color:var(--gold);margin-bottom:0.8rem;padding-bottom:0.4rem;border-bottom:0.5px solid rgba(184,151,58,0.2)';
+  synthEl.appendChild(t1);
+  synthText.split('\n\n').forEach(para => {
+    if (para.trim()) { const p = document.createElement('p'); p.textContent = para.trim(); synthEl.appendChild(p); }
+  });
+
+  if (analyseText) {
+    // Séparateur
+    const sep = document.createElement('div');
+    sep.style.cssText = 'height:0.5px;background:linear-gradient(to right,transparent,rgba(184,151,58,0.3),transparent);margin:1.5rem 0';
+    synthEl.appendChild(sep);
+    // Titre analyse
+    const t2 = document.createElement('h3');
+    t2.textContent = 'Analyse';
+    t2.style.cssText = 'font-family:Cormorant Garamond,serif;font-size:1.25rem;font-weight:400;color:var(--gold);margin-bottom:0.8rem;padding-bottom:0.4rem;border-bottom:0.5px solid rgba(184,151,58,0.2)';
+    synthEl.appendChild(t2);
+    analyseText.split('\n\n').forEach(para => {
+      if (para.trim()) { const p = document.createElement('p'); p.textContent = para.trim(); synthEl.appendChild(p); }
+    });
+  }
+
+  const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  let doc = '═══════════════════════════════════════════════════\n';
+  doc += 'RÉFÉRENTIEL AMOUREUX INCONSCIENT — Sarah Salomée\n';
+  doc += '═══════════════════════════════════════════════════\n\n';
+  doc += 'Prénom : ' + (document.getElementById('prenom').value.trim() || 'Non renseigné') + '\n';
+  doc += 'Email : ' + (document.getElementById('email').value.trim() || 'Non renseigné') + '\n';
+  doc += 'Date : ' + date + '\n\n';
+  doc += '───────────────────────────────────────────────────\n';
+  doc += 'PARTIE 1 — Référentiel inconscient\n';
+  doc += '───────────────────────────────────────────────────\n\n';
+  mots.forEach(m => { doc += motLabels[m] + ' :\n' + (answers['p1_'+m] || '(pas de réponse)') + '\n\n'; });
+  doc += '───────────────────────────────────────────────────\n';
+  doc += 'PARTIE 2 — Référentiel choisi\n';
+  doc += '───────────────────────────────────────────────────\n\n';
+  mots.forEach(m => { doc += motLabels[m] + ' :\n' + (answers['p2_'+m] || '(pas de réponse)') + '\n\n'; });
+  const docParts = synthesis.split('---SÉPARATION---');
+  doc += '───────────────────────────────────────────────────\n';
+  doc += 'SYNTHÈSE\n';
+  doc += '───────────────────────────────────────────────────\n\n';
+  doc += (docParts[0] ? docParts[0].trim() : synthesis) + '\n\n';
+  if (docParts[1]) {
+    doc += '───────────────────────────────────────────────────\n';
+    doc += 'ANALYSE\n';
+    doc += '───────────────────────────────────────────────────\n\n';
+    doc += docParts[1].trim() + '\n\n';
+  }
+  doc += '═══════════════════════════════════════════════════\n';
+  doc += '© Sarah Salomée · sarahvasseurcoach@outlook.fr\n';
+
+  document.getElementById('result-text').textContent = doc;
+  window._fullDoc = doc;
+  window._prenom = prenom;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Envoi automatique à Sarah
+  const subject = encodeURIComponent('Référentiel amoureux — ' + prenom);
+  const body = encodeURIComponent(doc);
+  window.open('mailto:' + SARAH_EMAIL + '?subject=' + subject + '&body=' + body, '_blank');
+}
+
+function copyText() {
+  navigator.clipboard.writeText(window._fullDoc || '').then(() => {
+    const c = document.getElementById('copyConfirm');
+    c.style.display = 'block';
+    setTimeout(() => { c.style.display = 'none'; }, 3000);
+  });
+}
+
+function sendByEmail() {
+  const subject = encodeURIComponent('Mon référentiel amoureux — ' + (window._prenom || ''));
+  const body = encodeURIComponent(window._fullDoc || '');
+  window.location.href = 'mailto:' + SARAH_EMAIL + '?subject=' + subject + '&body=' + body;
+}
+
+function restart() {
+  document.getElementById('result-panel').style.display = 'none';
+  document.getElementById('loading-panel').style.display = 'none';
+  document.getElementById('mainForm').style.display = 'block';
+  document.getElementById('synthesis-content').innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+updateProgress();
+</script>
+</body>
+</html>
